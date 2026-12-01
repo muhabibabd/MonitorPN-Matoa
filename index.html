@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Kendala POS &amp; Jaringan</title>
+  <meta name="description" content="Monitoring Kendala POS &amp; Jaringan - Matoa" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E"
+  />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background-color: #f8fafc;
+      color: #334155;
+      z-index: 10;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid #cbd5e1;
+      border-top-color: #0f172a;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .loader-text {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loader" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <span class="loader-text">Memuat aplikasi...</span>
+  </div>
+
+  <iframe
+    id="app-frame"
+    title="Troubleshooting Matoa"
+    src="https://script.google.com/macros/s/AKfycbxn7VUoW9iarj9apUNW9YF1ITG15WsM0K3kNb5ugfDnNGtsBhhRv2n6J7RcgVjAvGOkTQ/exec"
+    allow="clipboard-read; clipboard-write; camera; microphone; geolocation; fullscreen"
+    allowfullscreen
+    loading="eager"
+  ></iframe>
+
+  <script>
+    (function () {
+      var BASE_URL =
+        "https://script.google.com/macros/s/AKfycbxn7VUoW9iarj9apUNW9YF1ITG15WsM0K3kNb5ugfDnNGtsBhhRv2n6J7RcgVjAvGOkTQ/exec";
+      var iframe = document.getElementById("app-frame");
+      var loader = document.getElementById("loader");
+
+      // Teruskan query parameter dari custom domain ke Google Apps Script (doGet(e))
+      if (window.location.search) {
+        iframe.src = BASE_URL + window.location.search;
+      }
+
+      function hideLoader() {
+        loader.classList.add("hidden");
+      }
+
+      iframe.addEventListener("load", hideLoader);
+      // Fallback jika event load tertunda
+      setTimeout(hideLoader, 8000);
+    })();
+  </script>
+</body>
+</html>
